@@ -24,7 +24,7 @@ header,footer{display:flex;justify-content:space-between;gap:24px;padding:24px v
 header nav,footer nav{display:flex;gap:24px}
 header a,footer a,.text{transition:opacity .15s}
 footer{padding-block:80px 40px;flex-wrap:wrap}
-.hero{display:flex;justify-content:space-between;gap:48px;padding:92px var(--gutter) 96px}
+.hero{display:flex;justify-content:space-between;gap:48px;padding:40px var(--gutter)}
 h1{font-size:24px;line-height:28px;font-weight:500}
 h1 .mono{font-size:16px}
 .soft{color:var(--muted)}
@@ -52,10 +52,11 @@ h1 .mono{font-size:16px}
 .bar{position:sticky;top:0;z-index:5;background:#fff;padding:20px var(--gutter);display:flex;gap:16px}
 .bar button{font:inherit;font-family:var(--mono);letter-spacing:0;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px 0}
 .bar button[aria-pressed=true]{color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 var(--gutter)}
-.grid li[data-wide]{grid-column:1/-1}
-.tile{display:flex;flex-direction:column;justify-content:center;position:relative;aspect-ratio:4/3;background:var(--tile);border-radius:12px;padding:16px 32px;transition:scale .3s var(--ease)}
-li[data-wide] .tile{aspect-ratio:16/9;padding-inline:8%}
+/* 5 project = 2 di atas, 3 di bawah; 3 = sebaris; 2 = sebaris */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:0 var(--gutter)}
+.grid li{grid-column:span 3}.grid li:nth-last-child(-n+3){grid-column:span 2}.grid li:first-child:nth-last-child(2),.grid li:first-child:nth-last-child(2)+li{grid-column:span 3}
+@media (max-width:1023px){.grid li:nth-child(n){grid-column:span 3}.grid li:last-child:nth-child(odd){grid-column:1/-1}}
+.tile{display:flex;flex-direction:column;justify-content:center;position:relative;aspect-ratio:3/2;background:var(--tile);border-radius:12px;padding:12px 32px 32px;transition:scale .3s var(--ease)}
 .cap{position:absolute;inset:auto 20px 16px;display:flex;justify-content:space-between;gap:16px}
 .tile:active{scale:.97}
 
@@ -130,8 +131,8 @@ li[data-wide] .tile{aspect-ratio:16/9;padding-inline:8%}
 @starting-style{[data-open]>.peek{opacity:0;scale:.94;translate:0 10px;filter:blur(4px)}}
 @keyframes rise{0%{opacity:0;translate:0 16px}}
 @media (hover:hover){header a:hover,footer a:hover,.text:hover{opacity:.6}.social a:hover,.bar button:hover{color:var(--ink)}.grid li:hover .tile{scale:.98}.grid li .tile:active{scale:.97}.close:hover{color:var(--ink)}}
-@media (max-width:767px){:root{--gutter:16px}.hero{flex-direction:column;padding-block:72px 150px}.me svg{bottom:0}.bar{border-top:2px solid #000}.grid{grid-template-columns:1fr;gap:8px}
-.tile,li[data-wide] .tile{aspect-ratio:5/4;padding:16px}.cap{inset:auto 16px 14px}.page{grid-template-columns:100%}.notes{grid-template-columns:1fr;gap:24px}.peek{width:240px}
+@media (max-width:767px){:root{--gutter:16px}.hero{flex-direction:column;padding-block:40px 150px}.me svg{bottom:0}.bar{border-top:2px solid #000}.grid{grid-template-columns:1fr;gap:8px}.grid li:nth-child(n){grid-column:auto}
+.tile{aspect-ratio:5/4;padding:16px}.cap{inset:auto 16px 14px}.page{grid-template-columns:100%}.notes{grid-template-columns:1fr;gap:24px}.peek{width:240px}
 h1{font-size:21px;line-height:27px}.sec{grid-template-columns:1fr;gap:6px}
 .flow{grid-template-columns:1fr}.flow div+div::before{content:"↓";left:14px;top:-15px}.cols{grid-template-columns:1fr}.nums b{font-size:30px;line-height:36px}.about img{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}html{scroll-behavior:auto}}
@@ -148,7 +149,7 @@ const icons={"meta":"M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11
 const alts={"campaign":"Two hands pass a key in front of a classroom and a city at night, then the funnel appears: 206 qualified leads, 45 booking fees, 27 deals paid, about 10x return on ad spend","agents":"Screen recording of the Anemone console with sample data: switching between ads, social and outlets, approving two decisions and comparing weekly ad results","affiliate":"A phone over a crater lake at sunrise: a product link sent to a bot becomes a post, which then appears in a Telegram channel and on Threads","roleplay":"Screen recording of the sales practice app: a reply to an AI lead, a score of 65 with probing marked as weakest, then the next practice lead","batik":"A scrolling page of batik photos that ends on Rp100M+ a month, sold on live video"};
 const scene=Object.fromEntries(Object.entries(alts).map(([id,alt])=>[id,`<div class="scene"><video data-v="${id}" src="video/${id}.mp4" poster="video/${id}.jpg" muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1" aria-label="${alt}"></video></div>`]));
 const work=[
-{id:'campaign',c:'#b45309',cat:'Marketing',wide:1,t:'Franchise acquisition',s:'Moving a team from counting chats to counting customers.',b:`
+{id:'campaign',c:'#b45309',cat:'Marketing',t:'Franchise acquisition',s:'Moving a team from counting chats to counting customers.',b:`
 <section class="sec"><h2>[Result]</h2><div class="nums"><div><b>~10x</b><span>return on ad spend, Jan–Nov 2026</span></div><div><b>34%</b><span>of franchise revenue came from paid marketing</span></div><div><b>+45%</b><span>qualified leads, first to second half</span></div></div></section>
 <section class="sec"><h2>[Problem]</h2><div><p>Before 2026, the team aimed for as many message conversations as possible. A cheap chat looked like a win, even when it never became a franchise partner.</p></div></section>
 <section class="sec"><h2>[What I did]</h2><div><p>As supervisor, I moved the main metric to cost per marketing qualified lead (CPMQL) and brought management along with the change.</p><p>We then tracked each lead through to full payment, not just to the first message.</p></div></section>
@@ -182,7 +183,7 @@ const art={tiktok:ink(icons.tiktok,'#25f4ee',' transform="translate(-.55 -.45)"'
 googleads:ink(ads[2],'#fbbc04')+ink(ads[1].replace('m19.4643-6.0004','M23.4641 16.9287'),'#4285f4')+ink(ads[0],'#34a853'),
 instagram:`<radialGradient id="ig" cx=".3" cy="1.07" r="1.1"><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".95" stop-color="#285aeb"/></radialGradient>`+ink(icons.instagram,'url(#ig)')};
 const app=document.getElementById('app');let cat='All';
-const tiles=()=>work.filter(w=>cat=='All'||w.cat==cat).map(w=>`<li ${w.wide?'data-wide':''}><a class="tile" data-id="${w.id}" href="#/work/${w.id}">${scene[w.id]}<span class="cap"><span>${w.t}</span><span class="mono">${w.cat}</span></span></a></li>`).join('');
+const tiles=()=>work.filter(w=>cat=='All'||w.cat==cat).map(w=>`<li><a class="tile" data-id="${w.id}" href="#/work/${w.id}">${scene[w.id]}<span class="cap"><span>${w.t}</span><span class="mono">${w.cat}</span></span></a></li>`).join('');
 const bali='M1.5 9.5C1.6 8.7 3.7 8.2 3.8 7.6C3.9 7.0 1.9 5.0 2.3 4.6C2.7 4.1 6.0 3.6 6.8 3.8C7.7 4.0 7.7 6.0 9.1 6.5C10.5 6.9 16.2 7.2 18.2 7.6C20.2 8.0 23.5 9.4 25.1 9.9C26.7 10.4 29.4 11.3 31.2 11.4C32.9 11.5 37.0 11.0 38.8 10.6C40.6 10.3 44.1 9.5 45.6 8.7C47.1 8.0 49.4 5.8 50.9 4.9C52.4 4.1 56.1 2.1 57.8 1.9C59.4 1.7 62.3 2.9 63.8 3.4C65.4 3.9 68.4 5.4 69.9 6.1C71.4 6.7 74.5 8.0 76.0 8.7C77.5 9.5 80.6 11.2 82.1 12.2C83.6 13.2 86.9 15.7 88.2 16.7C89.4 17.8 91.0 19.7 92.0 20.5C92.9 21.4 95.0 22.7 95.8 23.6C96.5 24.4 97.8 26.5 98.0 27.4C98.2 28.2 98.1 29.7 97.3 30.4C96.4 31.1 92.4 32.4 91.2 33.1C90.0 33.7 88.4 35.2 87.4 35.7C86.4 36.3 84.0 37.2 82.8 37.6C81.7 38.0 79.6 38.6 78.3 39.1C77.0 39.7 73.6 41.0 72.2 41.8C70.8 42.6 67.9 44.4 66.9 45.2C65.9 46.1 64.6 47.9 64.2 48.6C63.8 49.4 64.3 50.8 63.8 51.3C63.4 51.8 61.0 52.3 60.4 52.8C59.8 53.3 58.8 54.9 58.9 55.1C59.0 55.3 60.6 54.0 61.0 54.3C61.3 54.7 62.1 57.0 61.9 57.8C61.8 58.6 60.5 60.3 59.7 60.8C58.9 61.3 56.6 61.5 55.5 61.4C54.3 61.3 50.9 60.6 50.5 60.0C50.2 59.5 52.1 57.5 52.8 57.0C53.6 56.5 56.1 56.5 56.6 55.9C57.1 55.2 57.2 53.0 57.0 52.1C56.8 51.2 55.9 49.6 55.1 48.6C54.3 47.6 51.9 45.2 50.5 44.1C49.2 42.9 45.6 40.6 44.1 39.5C42.6 38.4 40.1 36.4 38.8 35.3C37.4 34.2 34.9 31.7 33.4 30.8C32.0 29.9 28.9 28.6 27.4 28.1C25.8 27.6 22.9 27.0 21.3 27.0C19.7 26.9 15.8 28.1 14.4 27.7C13.1 27.4 11.3 25.5 10.3 24.3C9.2 23.1 6.9 19.6 6.1 18.2C5.2 16.9 4.0 14.8 3.4 13.7C2.9 12.6 1.5 10.3 1.5 9.5z',penida='M78.7 49.4C78.9 48.7 81.7 48.2 82.8 48.1C83.9 48.1 86.4 48.3 87.4 49.0C88.4 49.8 91.0 52.8 91.2 54.0C91.4 55.1 89.8 58.0 88.9 58.5C88.1 59.0 85.4 58.3 84.4 57.8C83.4 57.2 81.7 55.0 80.9 54.0C80.2 52.9 78.4 50.1 78.7 49.4z';
 const home=()=>`<main><section class="hero"><div><h1>Hi, I’m Yosef Dias <button type="button" class="geo mono">[ <span class="spot"><span>Bali</span><svg viewBox="-2 -2 104 66" aria-hidden="true"><path pathLength="1" d="${bali}"/><path pathLength="1" d="${penida}"/><circle cx="60" cy="46.5" r="4"/></svg></span> ]</button><br>Performance marketer who builds AI systems<br><span class="soft">I count customers, not chats</span></h1><p class="now">Currently leading digital marketing at Anemone Indonesia</p><ul class="social mono"><li><a href="https://www.linkedin.com/in/yosef-bartolumeus-dias/" aria-label="LinkedIn">[<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>]</a></li><li><a href="https://www.instagram.com/tuanmudadiaz/" aria-label="Instagram">[<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></svg>]</a></li><li><a href="mailto:yosefhdias01@gmail.com" aria-label="Email">[<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg>]</a></li></ul></div>
 <div class="plat"><p class="soft">Platforms I work with</p><ul class="stickers">${plats.map((p,i)=>`<li><button type="button" class="sticker" data-i="${i}" aria-haspopup="dialog" aria-label="About ${p.n}">${peel(p,i)}</button></li>`).join('')}</ul></div></section>

@@ -1,9 +1,8 @@
 /* Mode kanvas: mouse di atas elemen = diseleksi kayak di Figma (kotak, nama layer, ukuran).
-   Cuma jalan di perangkat bermouse. Nambah elemen: tambah baris di LAYERS, [selector, nama layer]. */
+   Cuma di homepage, dan cuma di perangkat bermouse. Nambah elemen: tambah baris di LAYERS, [selector, nama layer]. */
 const LAYERS=[['.me rect',()=>'me / '+document.querySelector('.me svg').dataset.do],['.sticker',e=>'sticker / '+plats[e.dataset.i].k],['.tile',e=>'case / '+e.dataset.id],
  ['.social a',e=>'link / '+e.ariaLabel.toLowerCase()],['.bar button',e=>'filter / '+e.textContent.slice(1,-1).toLowerCase()],['header a,footer a',e=>'nav / '+e.textContent.toLowerCase()],
- ['h1',()=>'heading'],['.now',()=>'status'],['.plat>p',()=>'caption'],['.article>.scene',()=>'video / 16:9'],['.nums>*',()=>'metric'],['.flow>div',()=>'step'],['.sec',()=>'section'],
- ['.article>p',()=>'summary'],['.about .lead>*',()=>'paragraph'],['.about img',()=>'photo'],['.cols>div',()=>'column']];
+ ['h1',()=>'heading'],['.now',()=>'status'],['.plat>p',()=>'caption']];
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const root=document.createElement('div');root.className='canvas';root.ariaHidden='true';
  root.innerHTML='<div class="sel"><u></u><u></u><u></u><u></u></div><b class="name"></b><b class="size"></b>';
@@ -11,7 +10,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const $=s=>root.querySelector(s),sel=$('.sel'),name=$('.name'),size=$('.size');
  let x=-1,y=-1,raf=0,b=null;
  const at=(e,l,t)=>e.style.transform=`translate(${l}px,${t}px)`;
- const pick=()=>{if(x<0||card.open)return;const e=document.querySelector('.sticker[data-held]')||document.elementFromPoint(x,y);for(const[s,n]of LAYERS){const m=e?.closest(s);if(m)return[m,n(m)]}};
+ const pick=()=>{if(x<0||card.open||!document.querySelector('.hero'))return;const e=document.querySelector('.sticker[data-held]')||document.elementFromPoint(x,y);for(const[s,n]of LAYERS){const m=e?.closest(s);if(m)return[m,n(m)]}};
  const frame=()=>{const p=pick(),me=document.querySelector('.me');me?.toggleAttribute('data-raw',!!p&&me.contains(p[0]));
   if(!p){raf=0;b=null;delete root.dataset.on;return}
   const r=(p[0].matches('.me rect')?me.querySelector('.body'):p[0]).getBoundingClientRect(),to=[r.left,r.top,r.right,r.bottom],W=document.documentElement.clientWidth;
