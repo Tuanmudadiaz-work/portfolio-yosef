@@ -1,8 +1,8 @@
 /* Mode kanvas: mouse di atas elemen = diseleksi kayak di Figma (kotak, nama layer, ukuran).
    Cuma di homepage, dan cuma di perangkat bermouse. Nambah elemen: tambah baris di LAYERS, [selector, nama layer]. */
-const LAYERS=[['.me rect',()=>'me / '+document.querySelector('.me svg').dataset.do],['.sticker',e=>'sticker / '+plats[e.dataset.i].k],['.tile',e=>'case / '+e.dataset.id],
+const LAYERS=[['.me rect',()=>'me / '+document.querySelector('.me svg').dataset.do],['.sticker',e=>'sticker / '+stickers[e.dataset.i].k],['.tile',e=>'case / '+e.dataset.id],
  ['.social a',e=>'link / '+e.ariaLabel.toLowerCase()],['.bar button',e=>'filter / '+e.textContent.slice(1,-1).toLowerCase()],['header a,footer a',e=>'nav / '+e.textContent.toLowerCase()],
- ['h1',()=>'heading'],['.now',()=>'status'],['.plat>p',()=>'caption']];
+ ['h1',()=>'heading'],['.now>p',()=>'status'],['.plat>p',()=>'caption']];
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const root=document.createElement('div');root.className='canvas';root.ariaHidden='true';
  root.innerHTML='<div class="sel"><u></u><u></u><u></u><u></u></div><b class="name"></b><b class="size"></b>';
